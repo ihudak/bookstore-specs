@@ -1563,3 +1563,88 @@ impact: polish
 **Friction:** `/security-workflows:scan BOOK-2-01-02 --import <report dir>` re-imported a report that run 0002 had already recorded. Phase 4 step 2 says to copy the four report files into `security/<repo-slug>/scans/<folder>/`, "creating it", and that the copy is "unchanged and never rewritten". It does not say what to do when `<folder>` already exists, which is the usual case for a re-import, because the folder name derives from the stamp. The orchestrator compared the files, found them byte-identical, skipped the copy, and `register.py plan` then returned `already_recorded` / `recorded_on: this register`. A folder that exists with different content is left entirely unspecified.
 
 **Suggested improvement:** In Phase 4 step 2, add one sentence for an existing `<folder>`. Where its four files are byte-identical to the report's, copy nothing and go on to the plan. Where any differs, stop with `SECURITY_USAGE` naming the differing files and overwrite nothing. Leave Phase 4's `already_recorded` handling as it is, and keep the folder in the `this register` case.
+
+## 2026-12-10 — /document — missing-capability
+
+```yaml
+id: BOOK-2-01-document-image-review-not-rerun-after-targets-grow
+date: 2026-12-10
+command: /document
+plugin_version: 1.51.0
+origin: auto
+author: ihudak@gmail.com
+category: missing-capability
+impact: friction
+```
+
+**Friction:** Phase 5.7's "Add them as write targets" grew the targets from 5 pages to 11 after Phase 5.6's existing-image review had already run with no candidates. Phase 5.6 never ran again. So a diagram on one of the added pages, now out of date, went unreviewed, and no `image_review` gate-ledger row was written; the first doc-reviewer pass raised that as a BLOCKER. The orchestrator had also written "do not redraw or replace the image" into the second-pass planner brief as if it were the user's answer, although the user was never asked.
+
+**Suggested improvement:** When Phase 5.7 adds write targets, re-run Phase 5.6's existing-image review over the added pages and write the `image_review` row before Phase 6. Say in Phase 5.7 that a planner brief carries only answers the user gave, and never an image decision the run made itself.
+
+## 2026-12-10 — /document — ambiguous-prompt
+
+```yaml
+id: BOOK-2-01-document-phase-5-6-existing-image-list-undefined
+date: 2026-12-10
+command: /document
+plugin_version: 1.51.0
+origin: auto
+author: ihudak@gmail.com
+category: ambiguous-prompt
+impact: friction
+```
+
+**Friction:** In `commands/document.md`, Phase 5.6 has one subsection, "Add list (new screenshots)" (L804–921). L806 says to "skip straight to the existing-image list" and points to "the merged prompt below". Phase 7's doc-reviewer handoff (L1354) names that prompt's "Add-list only" and "Nothing to do" choices. The command defines neither the existing-image list nor the merged prompt. So the orchestrator had no verbatim choices for the per-occurrence review and wrote its own question.
+
+**Suggested improvement:** Restore an "Existing-image list" subsection to Phase 5.6. It should define how the existing images on the write targets are listed, and give the merged prompt with its verbatim choices, "Add-list only" and "Nothing to do" among them. Otherwise, remove the references at L806 and L1354.
+
+## 2026-12-10 — /document — missing-capability
+
+```yaml
+id: BOOK-2-01-document-re-review-skips-style-gate-and-build
+date: 2026-12-10
+command: /document
+plugin_version: 1.51.0
+origin: auto
+author: ihudak@gmail.com
+category: missing-capability
+impact: friction
+```
+
+**Friction:** In Phase 7, doc-fixer's edits after the first BLOCK introduced two new MAJORs. One was a Vale.Terms error, a lowercase API message quoted as prose, which made the docs repo's CI gate (a bare `vale docs/`) exit 1. The re-review returned PASS WITH RECOMMENDATIONS without re-running Phase 6.4's style gate or Phase 6.5's build. The error surfaced only when the orchestrator ran Vale by hand while checking later edits; otherwise the PR would have failed CI.
+
+**Suggested improvement:** After every doc-fixer pass in Phase 7, and after any edit made since the last review, re-run Phase 6.4's style gate and Phase 6.5's build on the changed pages, before the re-review and before the push. Treat a non-zero exit as a finding the re-review must see.
+
+## 2026-12-10 — /document — missing-capability
+
+```yaml
+id: BOOK-2-01-document-no-open-findings-offer-step
+date: 2026-12-10
+command: /document
+plugin_version: 1.51.0
+origin: auto
+author: ihudak@gmail.com
+category: missing-capability
+impact: friction
+```
+
+**Friction:** The re-review ended PASS WITH RECOMMENDATIONS with 13 open findings. /document does not adopt escalation-rules' offer to apply what a review leaves open; by default it sends MINOR and NIT findings to Phase 9's Deferred items. So the orchestrator asked the user ad hoc. The user chose to apply all of them, and nothing reviewed those edits.
+
+**Suggested improvement:** Add a defined step at Phase 7's close that offers to apply the open findings, with verbatim choices: apply all, choose per finding, or defer to the report. Say what follows an apply: the style gate and the build re-run, and the recorded verdict's version line names the edits made after it.
+
+## 2026-12-10 — /document — missing-capability
+
+```yaml
+id: BOOK-2-01-document-manual-style-fix-no-batch-offer
+date: 2026-12-10
+command: /document
+plugin_version: 1.51.0
+origin: auto
+author: ihudak@gmail.com
+category: missing-capability
+impact: polish
+```
+
+**Friction:** At Phase 6.4 the style check left 604 MINOR and NIT findings. The user chose "Show remaining violations and let me fix manually", then asked the orchestrator to fix two mechanical classes itself: serial commas, and "Open **X** in the menu" to "Go to **X** in the menu". That came to 32 edits on 10 pages, outside any defined step.
+
+**Suggested improvement:** When the user takes the manual option at Phase 6.4, group the remaining findings by rule and offer, as an opt-in, to batch-fix the mechanical classes (Google.OxfordComma, for example) through doc-fixer, leaving the judgement calls to the user.

@@ -1,15 +1,15 @@
-# Resume — BOOK-2-01 / BOOK-2-01-02 (dev)
+# Resume — BOOK-2-01 (dev)
 
-- **Last completed:** `/dev-workflows:conformance BOOK-2-01-02` (Epic, Dev) — command complete (2026-10-16T13:03:39Z).
-  - Re-run on the same code: `bookstore` on `feat/BOOK-2-01-02-storefront-ratings` @ `eb694d0` (PR ihudak/bookstore#16, open).
-  - 85 satisfied · 0 partial · 0 missing · 0 contradicts · 3 not-checkable ([AD#1]–[AD#3], wholly bookstore:ratings) · 0 unverified. No discrepancies.
-- **Artifact:** `EPIC-BOOK-2-01-02-storefront-ratings/_conformance.md`, committed as 3679bc3 on `conformance/BOOK-2-01-02-storefront-ratings` — NOT pushed (the container's SSH identity has no write access to ihudak/bookstore-specs).
-- **Next step:**
-  1. Push `conformance/BOOK-2-01-02-storefront-ratings` from a checkout whose credentials can write to ihudak/bookstore-specs, and open its PR to main.
-  2. `/security-workflows:scan BOOK-2-01-02` from `/workspace/bookstore`.
-  3. Merge #15 into the BOOK-2-01-01 feature branch, then #13 into master, then #16 into master (ratings before web).
-  4. Re-run `/dev-workflows:conformance BOOK-2-01-01` to settle [DD#1]–[DD#6], which #15 fixed. Then tick its 6 follow-ups and close [ER8].
-  5. Once every Epic has merged: the PE runs `/dev-workflows:conformance BOOK-2-01`, then `/docs-workflows:document BOOK-2-01` and `/docs-workflows:release-notes BOOK-2-01`.
+- **Last completed:** `/docs-workflows:document BOOK-2-01` — command complete (2026-12-10T08:19:20Z)
+- **Artifact:** `pr-draft.md`; in bookstore-docs, branch `ih/BOOK-2-01-make-quillmarks-star-ratings-trustworthy` @ `bb43343`, draft PR ihudak/bookstore-docs#5 (demo only — do not merge)
+- **Next step:** `/docs-workflows:release-notes BOOK-2-01`
+- **Suggested session name:** BOOK-2-01-verified-ratings-dev
 - **Carry-forward decisions:**
-  - Landing order: ratings before web in every environment. The web's comment note relies on [AD#7] being live in ratings.
-  - The [AD#4]–[AD#7] Rules were traced web-side only on this Epic; their ratings half belongs to BOOK-2-01-01 and the PRD run.
+  - Demo: ihudak/bookstore#13, #15 and #16 stay unmerged on purpose, since merging them would break running demo environments. The BOOK-2-01 docs were written against a local clone with all three merged, so ihudak/bookstore-docs#5 (`ih/BOOK-2-01-make-quillmarks-star-ratings-trustworthy`) is demo-only and stays unmerged as well. A release note written now would describe work that hasn't shipped.
+  - Push `conformance/BOOK-2-01-02-storefront-ratings` in bookstore-specs and open its PR to main. Neither ref is left here, but its commit 3679bc3 is on origin/main.
+  - `/security-workflows:scan BOOK-2-01-02` from the bookstore repository (waiting since 2026-10-16T13:03:39Z)
+  - In ihudak/bookstore, merge #15 (`fix/BOOK-2-01-01-keep-comment-on-blank-change`) into `feat/BOOK-2-01-01-buyers-only-ratings-one-per-book`, then #13 (`feat/BOOK-2-01-01-buyers-only-ratings-one-per-book`) into master, then #16 (`feat/BOOK-2-01-02-storefront-ratings`) into master: ratings before web. This is held back by the demo decision above.
+  - `/dev-workflows:conformance BOOK-2-01-01` to settle [DD#1]–[DD#6], then tick its 6 follow-ups and close [ER8] (waiting since 2026-10-16T13:03:39Z). /document's source check found DD#1–DD#4 met by the as-merged code.
+  - `/dev-workflows:conformance BOOK-2-01` (PE), once every Epic has merged (waiting since 2026-10-16T13:03:39Z)
+  - The [AD#4]–[AD#7] Rules were traced web-side only on BOOK-2-01-02. Their ratings half belongs to BOOK-2-01-01 and the PRD run.
+  - The 4 follow-ups this run added to `follow-ups.md`: redraw the services diagram, the old ratings text on pages outside the change, the "Open X" wording, and `documentation_paths`.
